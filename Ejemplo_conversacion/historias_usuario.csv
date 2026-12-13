@@ -1,0 +1,60 @@
+Summary,Issue Type,Description,Labels
+HU-01. Registro e inicio de sesión,Story,"Como estudiante, quiero registrarme e iniciar sesión con mi correo o con Google Sign-In, para acceder rápidamente a mi cuenta.
+
+Caso de uso: CU-01
+
+Criterios de aceptación:
+- El formulario permite el registro con nombre, correo válido y contraseña segura.
+- Existe un botón funcional de 'Iniciar sesión con Google'.
+- Al autenticarse correctamente, el usuario es redirigido a la vista principal de la plataforma.",speclab
+HU-02. Crear grupo con visibilidad configurable,Story,"Como estudiante, quiero crear un grupo y marcarlo como público o privado, para controlar cómo otros usuarios pueden descubrirlo.
+
+Caso de uso: CU-02
+
+Criterios de aceptación:
+- El creador puede seleccionar entre visibilidad 'Pública' o 'Privada' durante la creación.
+- Los grupos públicos aparecen en el directorio y buscador de la plataforma.
+- Los grupos privados quedan ocultos de búsquedas y directorios generales.
+- El usuario creador adquiere automáticamente el rol de administrador del grupo.",speclab
+HU-03. Acceso directo mediante enlace de invitación,Story,"Como estudiante registrado, quiero unirme a un grupo usando un enlace de invitación, para ingresar de forma inmediata sin esperar aprobación.
+
+Caso de uso: CU-03
+
+Criterios de aceptación:
+- El administrador puede generar y copiar un enlace único de invitación al grupo.
+- Cualquier usuario con sesión activa que abra el enlace se convierte inmediatamente en miembro del grupo.
+- Si el usuario no tiene sesión iniciada, se le solicita autenticarse antes de completar la unión al grupo.",speclab
+HU-04. Subida de archivos y organización por carpetas,Story,"Como miembro de un grupo, quiero crear carpetas y subir archivos PDF, imágenes o documentos de texto, para estructurar los apuntes de clase.
+
+Caso de uso: CU-04
+
+Criterios de aceptación:
+- Cualquier miembro del grupo puede crear carpetas y subcarpetas.
+- Se permite subir archivos en formatos PDF, imágenes y documentos de texto.
+- El sistema valida el almacenamiento restante del grupo antes de aceptar la subida.
+- Si la subida excede el límite acumulado de 1 GB del grupo, se bloquea la operación y se muestra un mensaje de alerta.",speclab
+HU-05. Edición y eliminación de materiales,Story,"Como autor del archivo o administrador del grupo, quiero editar o eliminar materiales compartidos, para mantener el contenido actualizado y ordenado.
+
+Caso de uso: CU-05
+
+Criterios de aceptación:
+- El autor de un archivo puede modificar su información o eliminarlo.
+- El administrador del grupo puede eliminar cualquier archivo del grupo.
+- Los miembros que no son autores ni administradores no tienen habilitada la opción de editar ni eliminar archivos ajenos.
+- Al eliminar un archivo, se libera el espacio correspondiente en la cuota de 1 GB del grupo.",speclab
+HU-06. Chat privado del grupo,Story,"Como miembro de un grupo, quiero enviar y leer mensajes en un chat exclusivo, para resolver dudas con mis compañeros de grupo.
+
+Caso de uso: CU-06
+
+Criterios de aceptación:
+- Solo los usuarios que pertenezcan al grupo pueden visualizar y enviar mensajes en el chat.
+- Los mensajes muestran el nombre del autor y la fecha/hora de envío.
+- El historial de mensajes se mantiene accesible para todos los miembros actuales.",speclab
+HU-07. Notificaciones in-app de actividad,Story,"Como miembro de un grupo, quiero ver indicadores visuales de mensajes y archivos no leídos, para estar al tanto de las novedades de mis materias.
+
+Caso de uso: CU-07
+
+Criterios de aceptación:
+- Se muestra un icono (campana o badge numérico) en la interfaz ante nuevos mensajes o archivos subidos.
+- El indicador refleja el estado de no leído y se actualiza al revisar la sección correspondiente.
+- Las alertas solo consideran la actividad de los grupos a los que pertenece el usuario.",speclab
