@@ -8,4 +8,9 @@ EMBEDDING_MODEL = "gemini-embedding-001"
 MODELOS = ["gemini-flash-latest", "gemini-pro-latest"]
 TEMPERATURE = 0.2
 SEARCH_K = 3
-BATCH_SIZE = 16
+BATCH_SIZE = 8
+# La capa de la API de embeddings limita por peticiones/min,
+# tokens/min y peticiones/día. Estas constantes espacian las peticiones del
+# indexador y reintentan con espera creciente si aun así se agota la cuota.
+RETRASO_ENTRE_LOTES = 6
+MAX_REINTENTOS_LOTE = 5
