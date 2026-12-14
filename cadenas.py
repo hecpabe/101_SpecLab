@@ -1,6 +1,6 @@
 """Cadenas de conversación y generación estructurada del único asistente."""
 import time
-from typing import Callable, TypedDict
+from typing import Callable, Iterator, TypedDict
 
 import pydantic
 from langchain_core.messages import BaseMessage
@@ -35,12 +35,16 @@ class ResultadoDocumentoTecnico(TypedDict):
 
 
 def responder_conversacion(mensaje: str, historial: list[BaseMessage], fase: str,
-                            llm: ChatGoogleGenerativeAI) -> str:
-    """Ejecuta la cadena de conversación adecuada para la fase controlada por Python."""
+                            llm: ChatGoogleGenerativeAI) -> Iterator[str]:
+    """Ejecuta la cadena de conversación adecuada para la fase controlada por Python.
+
+    Emite la respuesta en fragmentos (streaming) en vez de esperar al texto completo, para
+    que quien llame pueda mostrarla progresivamente (p. ej. `st.write_stream`).
+    """
     prompt = CONVERSACION_PRODUCTO_PROMPT if fase == "producto" else CONVERSACION_TECNICA_PROMPT
     cadena = prompt | llm
-    respuesta = cadena.invoke({"historial": historial, "mensaje": mensaje})
-    return respuesta.text
+    for fragmento in cadena.stream({"historial": historial, "mensaje": mensaje}):
+        yield fragmento.text
 
 
 def _invocar_con_reintentos(cadena, entrada: dict,
